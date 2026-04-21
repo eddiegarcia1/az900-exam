@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZ-900 Mock Exam Practice</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #1a2346;
+      --text: #eef2ff;
+      --muted: #b7c2f2;
+      --accent: #6ea8fe;
+      --good: #4ade80;
+      --bad: #f87171;
+      --warn: #fbbf24;
+      --border: #30406f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0b1020, #0f1730 30%, #10182b);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .hero, .card {
+      background: rgba(18, 25, 51, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    }
+    .hero { padding: 28px; margin-bottom: 20px; }
+    .card { padding: 20px; margin: 16px 0; }
+    h1, h2, h3 { margin-top: 0; }
+    .subtle { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #101a39;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    button {
+      background: var(--accent);
+      color: #08111f;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #1e2b56;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .question {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background: rgba(26, 35, 70, 0.65);
+    }
+    .question h3 { font-size: 18px; margin-bottom: 8px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .option {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid #32437a;
+      border-radius: 12px;
+      margin: 10px 0;
+      background: rgba(16, 26, 57, 0.9);
+      cursor: pointer;
+    }
+    .option input { margin-right: 10px; }
+    .correct { border-color: var(--good) !important; background: rgba(34, 197, 94, 0.12) !important; }
+    .incorrect { border-color: var(--bad) !important; background: rgba(248, 113, 113, 0.12) !important; }
+    .missed {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--warn);
+      background: rgba(251, 191, 36, 0.08);
+      color: #fde68a;
+      border-radius: 8px;
+    }
+    .explanation {
+      margin-top: 10px;
+      color: var(--muted);
+      background: rgba(10, 15, 30, .45);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .scorebox {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(16, 26, 57, 0.9);
+    }
+    textarea {
+      width: 100%;
+      min-height: 240px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #09101f;
+      color: var(--text);
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .sticky {
+      position: sticky;
+      bottom: 16px;
+      display: flex;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+    .sticky > div {
+      pointer-events: auto;
+      background: rgba(9,16,31,.95);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.35);
+    }
+    .hidden { display: none; }
+    .small { font-size: 13px; }
+    .good { color: var(--good); }
+    .bad { color: var(--bad); }
+    .warn { color: var(--warn); }
+    a { color: #9bc2ff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>AZ-900 Full-Length Mock Exam</h1>
+      <p class="subtle">A self-contained HTML practice exam with 60 questions, instant scoring, explanations, weakness analysis, and a copy/export report you can paste back into chat for targeted study help.</p>
+      <div>
+        <span class="pill">60 questions</span>
+        <span class="pill">Timed option built in</span>
+        <span class="pill">Weakness analysis by domain</span>
+        <span class="pill">Copyable JSON report</span>
+      </div>
+      <div class="grid">
+        <div class="scorebox">
+          <h3>How to use</h3>
+          <div class="subtle">Open this file in a browser, answer all questions, and click <strong>Finish Exam</strong>. Then copy the generated report and send it back here.</div>
+        </div>
+        <div class="scorebox">
+          <h3>Suggested passing target</h3>
+          <div class="subtle">Aim for <strong>80%+</strong> in practice. This mock groups results into three official skill areas and highlights weaker objectives for review.</div>
+        </div>
+        <div class="scorebox">
+          <h3>Timer</h3>
+          <div class="subtle">Optional 75-minute timer. You can also practice untimed.</div>
+          <div class="toolbar">
+            <button id="startTimedBtn">Start 75-Min Timer</button>
+            <button id="startUntimedBtn" class="secondary">Practice Untimed</button>
+          </div>
+          <div id="timerBox" class="small subtle" style="margin-top:10px;">Timer not started.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examContainer" class="card"></section>
+
+    <div class="sticky">
+      <div>
+        <span id="progressText" class="small subtle">Answered 0 / 60</span>
+        <button id="finishBtn">Finish Exam</button>
+      </div>
+    </div>
+
+    <section id="results" class="card hidden"></section>
+  </div>
+
+<script>
+const questions = [
+  {id:1, domain:'Describe cloud concepts', objective:'Cloud computing and shared responsibility', type:'single', prompt:'Which statement best describes cloud computing?', choices:['Running applications only on local desktop computers','Delivering computing services such as servers, storage, and databases over the internet','Buying physical hardware every time demand increases','Using only one datacenter for all workloads'], answer:1, explanation:'Cloud computing is the delivery of computing services over the internet, enabling on-demand access to resources.'},
+  {id:2, domain:'Describe cloud concepts', objective:'Cloud models', type:'single', prompt:'Which cloud model provides resources over the internet that are owned and operated by a third-party cloud provider?', choices:['Private cloud','Hybrid cloud','Public cloud','Community cloud'], answer:2, explanation:'A public cloud is owned and operated by a cloud provider and shared across customers.'},
+  {id:3, domain:'Describe cloud concepts', objective:'Cloud models', type:'single', prompt:'A company wants to keep some workloads on-premises while moving others to Azure. Which cloud model is this?', choices:['Public cloud','Hybrid cloud','Private cloud','Distributed cloud only'], answer:1, explanation:'Hybrid cloud combines on-premises/private resources with public cloud services.'},
+  {id:4, domain:'Describe cloud concepts', objective:'Shared responsibility model', type:'single', prompt:'In a SaaS solution, which responsibility is typically retained by the customer?', choices:['Managing the physical network infrastructure','Maintaining the application codebase for the SaaS platform','Configuring user access and protecting account credentials','Replacing failed storage drives in the datacenter'], answer:2, explanation:'In SaaS, the provider manages most of the stack, while the customer still manages data, identities, devices, and account access.'},
+  {id:5, domain:'Describe cloud concepts', objective:'Consumption-based model', type:'single', prompt:'What is a key characteristic of the consumption-based model?', choices:['You must buy datacenter space in advance','You pay only for resources you use','Costs never change month to month','It works only for virtual machines'], answer:1, explanation:'Consumption-based pricing means you pay for what you consume.'},
+  {id:6, domain:'Describe cloud concepts', objective:'Pricing models', type:'single', prompt:'Which spending model is most associated with cloud services?', choices:['Capital expenditure (CapEx) only','Operational expenditure (OpEx)','Depreciation-only accounting','Fixed hardware refresh cost'], answer:1, explanation:'Cloud services are usually treated as OpEx because you pay as you use instead of purchasing infrastructure upfront.'},
+  {id:7, domain:'Describe cloud concepts', objective:'Benefits of cloud services', type:'single', prompt:'Which benefit of cloud computing refers to the ability to increase or decrease resources to match demand?', choices:['Elasticity','Governance','Compliance','Fault tolerance'], answer:0, explanation:'Elasticity is the ability to scale resources up or down as needed.'},
+  {id:8, domain:'Describe cloud concepts', objective:'Benefits of cloud services', type:'single', prompt:'Which term describes a system designed to remain accessible despite failures of some components?', choices:['Predictability','High availability','Latency','Capital expenditure'], answer:1, explanation:'High availability focuses on minimizing downtime and maintaining access to services.'},
+  {id:9, domain:'Describe cloud concepts', objective:'Benefits of cloud services', type:'single', prompt:'Which cloud benefit is most closely related to deploying resources in multiple regions to reduce the impact of a local outage?', choices:['Agility','Reliability','Serverless computing','Governance'], answer:1, explanation:'Reliability includes resiliency and the ability to recover from failures, often aided by geographic distribution.'},
+  {id:10, domain:'Describe cloud concepts', objective:'Serverless', type:'single', prompt:'Which statement best describes serverless computing?', choices:['There are no servers anywhere in the solution','The cloud provider manages infrastructure scaling and the customer focuses on code or logic','It can only be used for databases','It always runs continuously at a fixed monthly price'], answer:1, explanation:'Serverless means the platform handles infrastructure tasks such as provisioning and scaling; examples include Azure Functions.'},
+  {id:11, domain:'Describe cloud concepts', objective:'Service types', type:'single', prompt:'Which cloud service model gives the customer the most control over the operating system?', choices:['SaaS','PaaS','IaaS','Serverless'], answer:2, explanation:'In IaaS, the customer manages the operating system and many higher-level components.'},
+  {id:12, domain:'Describe cloud concepts', objective:'Service types', type:'single', prompt:'Which example is a Platform as a Service (PaaS) offering?', choices:['Azure Virtual Machines','Microsoft 365','Azure App Service','Physical storage appliance'], answer:2, explanation:'Azure App Service is PaaS because the platform manages infrastructure and runtime while you deploy applications.'},
+  {id:13, domain:'Describe cloud concepts', objective:'Service types', type:'single', prompt:'A company wants to use a hosted productivity suite such as email, collaboration, and office apps with minimal infrastructure management. Which service model fits best?', choices:['IaaS','PaaS','SaaS','Bare metal hosting'], answer:2, explanation:'Hosted productivity suites are classic SaaS examples.'},
+  {id:14, domain:'Describe cloud concepts', objective:'Use cases for service types', type:'single', prompt:'Which scenario is the best fit for IaaS?', choices:['A developer wants to deploy a web app without managing the OS','A company wants full control of a virtual machine and its operating system','A user wants a hosted CRM application accessed through a browser','An analyst wants a fully managed office productivity suite'], answer:1, explanation:'IaaS is best when you need control over the VM and operating system.'},
+  {id:15, domain:'Describe cloud concepts', objective:'Security and governance benefits', type:'single', prompt:'Which cloud benefit helps organizations apply policies and access controls consistently across resources?', choices:['Governance','Elasticity','Latency','Depreciation'], answer:0, explanation:'Governance capabilities help enforce standards, policies, and compliance rules.'},
+  {id:16, domain:'Describe Azure architecture and services', objective:'Core architectural components', type:'single', prompt:'What is an Azure region?', choices:['A billing boundary for a subscription','A collection of one or more datacenters deployed within a specific geographic area','A dedicated hardware rack for one customer','A security group for virtual machines'], answer:1, explanation:'An Azure region is a geographic area containing one or more datacenters.'},
+  {id:17, domain:'Describe Azure architecture and services', objective:'Core architectural components', type:'single', prompt:'What is the primary purpose of availability zones?', choices:['To reduce storage costs','To protect applications and data from datacenter failures within a region','To create subscriptions automatically','To replace backup strategies entirely'], answer:1, explanation:'Availability zones are separate physical locations within an Azure region that improve resiliency.'},
+  {id:18, domain:'Describe Azure architecture and services', objective:'Core architectural components', type:'single', prompt:'Which Azure feature lets you organize multiple subscriptions and apply governance conditions at a broader scope?', choices:['Resource groups','Management groups','Availability sets','Storage accounts'], answer:1, explanation:'Management groups help organize subscriptions and apply policies/role assignments across them.'},
+  {id:19, domain:'Describe Azure architecture and services', objective:'Resource hierarchy', type:'single', prompt:'Which statement about Azure resource groups is correct?', choices:['A resource group can contain resources from multiple subscriptions','A resource can belong to multiple resource groups at the same time','A resource group is a logical container for resources in a single subscription','Resource groups are used only for networking resources'], answer:2, explanation:'A resource group is a logical container within a single subscription.'},
+  {id:20, domain:'Describe Azure architecture and services', objective:'Resource hierarchy', type:'single', prompt:'Which order correctly represents Azure hierarchy from highest to lower scope?', choices:['Resource group → subscription → management group → resource','Management group → subscription → resource group → resource','Subscription → management group → resource → resource group','Region → management group → subscription → VM'], answer:1, explanation:'The hierarchy is management groups, subscriptions, resource groups, then resources.'},
+  {id:21, domain:'Describe Azure architecture and services', objective:'Compute types', type:'single', prompt:'Which Azure service is best suited for running event-driven code without managing servers?', choices:['Azure Virtual Machines','Azure Functions','Azure Virtual Network','Azure Load Balancer'], answer:1, explanation:'Azure Functions is the Azure serverless compute service for event-driven code.'},
+  {id:22, domain:'Describe Azure architecture and services', objective:'Compute types', type:'single', prompt:'Which compute option is best when you need full control over the guest operating system?', choices:['Azure Functions','Azure App Service','Azure Virtual Machines','Azure Logic Apps'], answer:2, explanation:'Azure Virtual Machines provide full control over the operating system.'},
+  {id:23, domain:'Describe Azure architecture and services', objective:'Virtual machine options', type:'single', prompt:'Which Azure feature helps automatically increase or decrease the number of VM instances based on demand?', choices:['Availability zones','Azure Virtual Machine Scale Sets','Azure Policy','Azure Monitor'], answer:1, explanation:'VM Scale Sets support scaling sets of identical VMs.'},
+  {id:24, domain:'Describe Azure architecture and services', objective:'Virtual machine options', type:'single', prompt:'Which Azure service provides desktops and applications that users can access remotely?', choices:['Azure Virtual Desktop','Azure Kubernetes Service','Azure Files','Azure DNS'], answer:0, explanation:'Azure Virtual Desktop provides virtualized desktop and app experiences.'},
+  {id:25, domain:'Describe Azure architecture and services', objective:'Application hosting options', type:'single', prompt:'A team wants to deploy a web app quickly without managing operating systems or runtime patching. Which service is usually the best fit?', choices:['Azure App Service','Azure Virtual Machines','Azure Data Box','Azure VPN Gateway'], answer:0, explanation:'Azure App Service is a managed application hosting platform.'},
+  {id:26, domain:'Describe Azure architecture and services', objective:'Containers', type:'single', prompt:'What is a key benefit of containers compared to traditional virtual machines?', choices:['Containers require a separate full guest OS for each instance','Containers typically start faster and are more lightweight','Containers cannot run packaged applications','Containers replace the need for orchestration'], answer:1, explanation:'Containers share the host OS kernel and are typically more lightweight than VMs.'},
+  {id:27, domain:'Describe Azure architecture and services', objective:'Networking', type:'single', prompt:'Which Azure resource enables Azure resources such as VMs to communicate privately with one another?', choices:['Azure Virtual Network','Azure Traffic Manager','Azure Front Door','Azure DNS Zone'], answer:0, explanation:'Azure Virtual Network provides private network connectivity for Azure resources.'},
+  {id:28, domain:'Describe Azure architecture and services', objective:'Networking', type:'single', prompt:'Which service distributes incoming traffic across multiple backend resources in a region?', choices:['Azure Load Balancer','Microsoft Entra ID','Azure Key Vault','Azure Advisor'], answer:0, explanation:'Azure Load Balancer distributes traffic across healthy backend resources.'},
+  {id:29, domain:'Describe Azure architecture and services', objective:'Networking', type:'single', prompt:'What is Azure DNS used for?', choices:['Encrypting disks','Hosting and managing DNS domains and records','Monitoring application performance','Creating database replicas'], answer:1, explanation:'Azure DNS hosts DNS domains and provides name resolution.'},
+  {id:30, domain:'Describe Azure architecture and services', objective:'Storage services', type:'single', prompt:'Which Azure Storage service is best suited for storing massive amounts of unstructured data such as images, backups, and logs?', choices:['Azure Blob Storage','Azure Queue Storage','Azure Table Storage','Azure Managed Disks'], answer:0, explanation:'Blob Storage is designed for large-scale object storage of unstructured data.'},
+  {id:31, domain:'Describe Azure architecture and services', objective:'Storage services', type:'single', prompt:'Which Azure Storage service provides file shares that can be accessed by using the SMB protocol?', choices:['Azure Files','Azure Queues','Azure Tables','Azure Blobs'], answer:0, explanation:'Azure Files offers managed file shares over SMB and NFS in some scenarios.'},
+  {id:32, domain:'Describe Azure architecture and services', objective:'Storage services', type:'single', prompt:'Which Azure storage option is specifically designed to hold messages for asynchronous processing between application components?', choices:['Azure Queue Storage','Azure Blob Storage','Azure Files','Azure Disk Storage'], answer:0, explanation:'Queue Storage stores messages for asynchronous communication.'},
+  {id:33, domain:'Describe Azure architecture and services', objective:'Storage redundancy', type:'single', prompt:'Which concept describes keeping multiple copies of data to improve durability and resiliency?', choices:['Latency','Redundancy','Virtualization','Tagging'], answer:1, explanation:'Redundancy refers to replicated copies of data for durability and availability.'},
+  {id:34, domain:'Describe Azure architecture and services', objective:'Storage tiers', type:'single', prompt:'Which access tier is typically the most cost-effective for data that is rarely accessed but stored for long periods?', choices:['Hot','Cool','Archive','Premium'], answer:2, explanation:'Archive tier is optimized for rarely accessed data with lower storage costs and higher retrieval costs/latency.'},
+  {id:35, domain:'Describe Azure architecture and services', objective:'Migration tools', type:'single', prompt:'Which Azure service helps assess and migrate on-premises servers, databases, and applications to Azure?', choices:['Azure Migrate','Azure Lighthouse','Azure Policy','Azure Boards'], answer:0, explanation:'Azure Migrate is the central service for discovery, assessment, and migration to Azure.'},
+  {id:36, domain:'Describe Azure architecture and services', objective:'Migration tools', type:'single', prompt:'Which option is appropriate when a company needs to transfer very large amounts of data to Azure but has limited network bandwidth?', choices:['Azure Data Box','Azure Functions','Azure Bastion','Azure Advisor'], answer:0, explanation:'Azure Data Box is used for offline transfer of large datasets to Azure.'},
+  {id:37, domain:'Describe Azure architecture and services', objective:'Identity and directory services', type:'single', prompt:'Which Microsoft cloud-based identity and access service is used in Azure for users, groups, and applications?', choices:['Microsoft Entra ID','Azure Load Balancer','Azure Policy','Azure Files'], answer:0, explanation:'Microsoft Entra ID is the cloud identity service used for authentication and authorization.'},
+  {id:38, domain:'Describe Azure architecture and services', objective:'Authentication methods', type:'single', prompt:'Which security feature requires users to provide an additional form of verification beyond a password?', choices:['Single sign-on','Multifactor authentication','Role-based access control','Availability zones'], answer:1, explanation:'MFA requires another verification factor in addition to a password.'},
+  {id:39, domain:'Describe Azure architecture and services', objective:'Authentication methods', type:'single', prompt:'What is the main benefit of single sign-on (SSO)?', choices:['It eliminates the need for identities','It lets users sign in once and access multiple related applications','It encrypts data at rest automatically','It replaces authorization models'], answer:1, explanation:'SSO improves user convenience and can reduce password fatigue by allowing one sign-in for multiple apps.'},
+  {id:40, domain:'Describe Azure architecture and services', objective:'Security services', type:'single', prompt:'Which Azure service is primarily used to securely store secrets, certificates, and keys?', choices:['Azure Key Vault','Azure Cost Management','Azure Monitor','Azure Queue Storage'], answer:0, explanation:'Azure Key Vault securely stores and manages secrets, keys, and certificates.'},
+  {id:41, domain:'Describe Azure management and governance', objective:'Cost management', type:'single', prompt:'Which tool helps analyze Azure spending, set budgets, and identify cost trends?', choices:['Azure Cost Management + Billing','Azure Key Vault','Azure Bastion','Azure Data Box'], answer:0, explanation:'Azure Cost Management + Billing helps track and manage Azure costs.'},
+  {id:42, domain:'Describe Azure management and governance', objective:'Cost factors', type:'single', prompt:'Which factor can directly affect the cost of an Azure virtual machine?', choices:['The font used in the admin portal','The selected VM size','The color of resource tags','Whether Azure DNS is enabled globally'], answer:1, explanation:'VM size is a major cost driver because larger sizes provide more compute resources.'},
+  {id:43, domain:'Describe Azure management and governance', objective:'Cost optimization', type:'single', prompt:'Which pricing option can reduce costs when you commit to using Azure resources for a longer period?', choices:['Pay-as-you-go only','Reservations','Resource groups','Availability sets'], answer:1, explanation:'Reservations can lower costs for predictable long-term usage.'},
+  {id:44, domain:'Describe Azure management and governance', objective:'Governance tools', type:'single', prompt:'Which Azure service can enforce rules such as allowing resources to be deployed only in approved regions?', choices:['Azure Policy','Azure DNS','Azure Files','Azure Queue Storage'], answer:0, explanation:'Azure Policy enforces and audits organizational standards.'},
+  {id:45, domain:'Describe Azure management and governance', objective:'Governance tools', type:'single', prompt:'What is the primary purpose of resource tags in Azure?', choices:['They encrypt storage accounts','They help organize resources for reporting, automation, and cost tracking','They create management groups automatically','They provide DDoS protection'], answer:1, explanation:'Tags are metadata used to organize resources and improve governance and reporting.'},
+  {id:46, domain:'Describe Azure management and governance', objective:'Governance tools', type:'single', prompt:'Which Azure service provides personalized best-practice recommendations for reliability, security, performance, operational excellence, and cost?', choices:['Azure Advisor','Azure Migrate','Azure Data Box','Azure Monitor'], answer:0, explanation:'Azure Advisor analyzes deployments and suggests improvements.'},
+  {id:47, domain:'Describe Azure management and governance', objective:'Monitoring tools', type:'single', prompt:'Which Azure service collects and analyzes telemetry from resources and applications?', choices:['Azure Monitor','Azure Reservations','Azure Lighthouse','Azure Blueprints'], answer:0, explanation:'Azure Monitor is the central monitoring platform for metrics, logs, and alerts.'},
+  {id:48, domain:'Describe Azure management and governance', objective:'Monitoring tools', type:'single', prompt:'What is an Azure alert used for?', choices:['To create a resource group','To notify users or trigger actions when specified conditions are met','To change an Azure region into a zone','To clone a subscription'], answer:1, explanation:'Alerts notify or automate actions when monitored signals meet configured conditions.'},
+  {id:49, domain:'Describe Azure management and governance', objective:'Management tools', type:'single', prompt:'Which interface is a browser-based graphical experience for managing Azure resources?', choices:['Azure portal','Azure CLI','Azure PowerShell','ARM template'], answer:0, explanation:'The Azure portal is the web-based graphical interface for Azure.'},
+  {id:50, domain:'Describe Azure management and governance', objective:'Management tools', type:'single', prompt:'Which command-line tool is cross-platform and commonly used to manage Azure resources from scripts and terminals?', choices:['Azure CLI','Microsoft Entra ID','Azure Advisor','Azure Monitor'], answer:0, explanation:'Azure CLI is the cross-platform command-line management tool.'},
+  {id:51, domain:'Describe Azure management and governance', objective:'Infrastructure as code', type:'single', prompt:'Which technology allows you to define Azure infrastructure declaratively in JSON?', choices:['ARM templates','Azure DNS','Resource tags','Availability zones'], answer:0, explanation:'ARM templates define Azure resources declaratively in JSON.'},
+  {id:52, domain:'Describe Azure management and governance', objective:'Security and access governance', type:'single', prompt:'What is role-based access control (RBAC) used for?', choices:['Providing automatic backups','Managing who can do what on Azure resources','Balancing traffic across VMs','Moving data offline to Azure'], answer:1, explanation:'RBAC controls permissions by assigning roles to users, groups, or identities at scopes.'},
+  {id:53, domain:'Describe Azure management and governance', objective:'Security tools', type:'single', prompt:'Which service helps protect Azure resources by providing a unified view of security posture and recommendations?', choices:['Microsoft Defender for Cloud','Azure Queue Storage','Azure DNS','Azure Data Box'], answer:0, explanation:'Microsoft Defender for Cloud helps assess and improve security posture across environments.'},
+  {id:54, domain:'Describe Azure management and governance', objective:'Backup and disaster recovery', type:'single', prompt:'Which Azure service is designed to back up workloads running on-premises and in Azure?', choices:['Azure Backup','Azure Functions','Azure Boards','Azure Front Door'], answer:0, explanation:'Azure Backup provides centralized backup capabilities for Azure and some on-premises workloads.'},
+  {id:55, domain:'Describe Azure management and governance', objective:'Backup and disaster recovery', type:'single', prompt:'Which Azure service helps keep business applications available during outages by replicating workloads to another location?', choices:['Azure Site Recovery','Azure Policy','Azure Cost Management','Azure DNS'], answer:0, explanation:'Azure Site Recovery supports disaster recovery through replication and failover.'},
+  {id:56, domain:'Describe Azure management and governance', objective:'Service trust and lifecycle', type:'single', prompt:'Which Microsoft site provides information about the health of Azure services and broad-impact incidents?', choices:['Azure status','Azure Arc','Azure Files','Azure Queue Storage'], answer:0, explanation:'Azure status provides public information about service issues and platform health.'},
+  {id:57, domain:'Describe Azure management and governance', objective:'Service trust and compliance', type:'single', prompt:'Which portal or set of resources helps organizations review compliance documentation, privacy information, and audit reports for Microsoft cloud services?', choices:['Service Trust Portal','Azure DevTest Labs','Azure Load Balancer','Azure Bastion'], answer:0, explanation:'The Service Trust Portal provides compliance and trust documentation.'},
+  {id:58, domain:'Describe Azure management and governance', objective:'Management tools', type:'single', prompt:'Which Azure service lets service providers manage resources across multiple customer tenants at scale?', choices:['Azure Lighthouse','Azure Monitor','Azure Files','Azure Container Registry'], answer:0, explanation:'Azure Lighthouse supports cross-tenant delegated resource management.'},
+  {id:59, domain:'Describe Azure management and governance', objective:'Monitoring and diagnostics', type:'single', prompt:'A team wants to query log data collected from Azure resources for troubleshooting and analysis. Which capability are they most likely using?', choices:['Log analytics in Azure Monitor','Azure Reservations','Azure Data Box','Azure DNS'], answer:0, explanation:'Azure Monitor logs and log analytics are used to query operational log data.'},
+  {id:60, domain:'Describe Azure architecture and services', objective:'Application hosting options', type:'single', prompt:'A company needs a managed Kubernetes platform in Azure for container orchestration. Which service should it choose?', choices:['Azure Kubernetes Service (AKS)','Azure Virtual Network','Azure Key Vault','Azure Cost Management + Billing'], answer:0, explanation:'AKS is Azure’s managed Kubernetes service for container orchestration.'}
+];
+
+const examContainer = document.getElementById('examContainer');
+const resultsEl = document.getElementById('results');
+const progressText = document.getElementById('progressText');
+const finishBtn = document.getElementById('finishBtn');
+const startTimedBtn = document.getElementById('startTimedBtn');
+const startUntimedBtn = document.getElementById('startUntimedBtn');
+const timerBox = document.getElementById('timerBox');
+let timerInterval = null;
+let endTime = null;
+let mode = 'untimed';
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function renderExam() {
+  const items = questions.map(q => {
+    const choicesHtml = q.choices.map((choice, idx) => `
+      <label class="option" id="q${q.id}_opt${idx}">
+        <input type="radio" name="q_${q.id}" value="${idx}" />
+        <strong>${String.fromCharCode(65+idx)}.</strong> ${choice}
+      </label>
+    `).join('');
+    return `
+      <div class="question" id="question_${q.id}">
+        <h3>${q.id}. ${q.prompt}</h3>
+        <div class="meta">Domain: ${q.domain} · Objective: ${q.objective}</div>
+        ${choicesHtml}
+        <div class="feedback hidden" id="feedback_${q.id}"></div>
+      </div>
+    `;
+  }).join('');
+
+  examContainer.innerHTML = `
+    <h2>Exam Questions</h2>
+    <p class="subtle">Answer each question, then click <strong>Finish Exam</strong>. Your answers stay in this browser only.</p>
+    ${items}
+  `;
+
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.addEventListener('change', updateProgress);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = questions.filter(q => document.querySelector(`input[name="q_${q.id}"]:checked`)).length;
+  progressText.textContent = `Answered ${answered} / ${questions.length}`;
+}
+
+function startTimer(minutes) {
+  clearInterval(timerInterval);
+  endTime = Date.now() + minutes * 60 * 1000;
+  mode = 'timed';
+  timerInterval = setInterval(() => {
+    const diff = endTime - Date.now();
+    if (diff <= 0) {
+      clearInterval(timerInterval);
+      timerBox.innerHTML = '<span class="bad">Time expired. The exam was auto-submitted.</span>';
+      gradeExam(true);
+      return;
+    }
+    const mins = Math.floor(diff / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    timerBox.textContent = `Time remaining: ${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  }, 1000);
+}
+
+startTimedBtn.addEventListener('click', () => {
+  startTimer(75);
+  startTimedBtn.disabled = true;
+  startUntimedBtn.disabled = true;
+});
+
+startUntimedBtn.addEventListener('click', () => {
+  mode = 'untimed';
+  timerBox.textContent = 'Practicing untimed.';
+  startTimedBtn.disabled = true;
+  startUntimedBtn.disabled = true;
+});
+
+function gradeExam(autoSubmitted = false) {
+  finishBtn.disabled = true;
+  document.querySelectorAll('input').forEach(i => i.disabled = true);
+  clearInterval(timerInterval);
+
+  const summary = {
+    generatedAt: new Date().toISOString(),
+    exam: 'AZ-900 Full-Length Mock Exam',
+    mode,
+    totalQuestions: questions.length,
+    correct: 0,
+    scorePercent: 0,
+    domains: {},
+    weakObjectives: [],
+    wrongQuestions: []
+  };
+
+  const objectiveStats = {};
+
+  questions.forEach(q => {
+    const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+    const selectedIdx = selected ? Number(selected.value) : null;
+    const isCorrect = selectedIdx === q.answer;
+    if (isCorrect) summary.correct++;
+
+    if (!summary.domains[q.domain]) {
+      summary.domains[q.domain] = { correct: 0, total: 0 };
+    }
+    summary.domains[q.domain].total++;
+    if (isCorrect) summary.domains[q.domain].correct++;
+
+    if (!objectiveStats[q.objective]) objectiveStats[q.objective] = { correct: 0, total: 0 };
+    objectiveStats[q.objective].total++;
+    if (isCorrect) objectiveStats[q.objective].correct++;
+
+    const feedback = document.getElementById(`feedback_${q.id}`);
+    feedback.classList.remove('hidden');
+
+    q.choices.forEach((_, idx) => {
+      const opt = document.getElementById(`q${q.id}_opt${idx}`);
+      if (idx === q.answer) opt.classList.add('correct');
+      if (selectedIdx === idx && idx !== q.answer) opt.classList.add('incorrect');
+    });
+
+    let fbHtml = '';
+    if (!isCorrect) {
+      const chosenText = selectedIdx === null ? 'No answer selected' : `${String.fromCharCode(65+selectedIdx)}. ${q.choices[selectedIdx]}`;
+      const correctText = `${String.fromCharCode(65+q.answer)}. ${q.choices[q.answer]}`;
+      fbHtml += `<div class="missed"><strong>Incorrect.</strong> Your answer: ${chosenText}<br><strong>Correct answer:</strong> ${correctText}</div>`;
+      summary.wrongQuestions.push({
+        id: q.id,
+        domain: q.domain,
+        objective: q.objective,
+        prompt: q.prompt,
+        yourAnswer: chosenText,
+        correctAnswer: correctText,
+        explanation: q.explanation
+      });
+    } else {
+      fbHtml += `<div class="missed" style="border-left-color: var(--good); color:#bbf7d0; background: rgba(34,197,94,.08)"><strong>Correct.</strong></div>`;
+    }
+    fbHtml += `<div class="explanation"><strong>Why:</strong> ${q.explanation}</div>`;
+    feedback.innerHTML = fbHtml;
+  });
+
+  summary.scorePercent = Number(((summary.correct / summary.totalQuestions) * 100).toFixed(1));
+
+  Object.entries(objectiveStats).forEach(([objective, stat]) => {
+    const pct = (stat.correct / stat.total) * 100;
+    if (pct < 70) {
+      summary.weakObjectives.push({ objective, correct: stat.correct, total: stat.total, percent: Number(pct.toFixed(1)) });
+    }
+  });
+  summary.weakObjectives.sort((a,b) => a.percent - b.percent);
+
+  renderResults(summary, autoSubmitted);
+}
+
+function renderResults(summary, autoSubmitted) {
+  resultsEl.classList.remove('hidden');
+  const domainCards = Object.entries(summary.domains).map(([name, stat]) => {
+    const pct = ((stat.correct / stat.total) * 100).toFixed(1);
+    let label = 'Strong';
+    let cls = 'good';
+    if (pct < 70) { label = 'Needs work'; cls = 'bad'; }
+    else if (pct < 80) { label = 'Borderline'; cls = 'warn'; }
+    return `<div class="scorebox"><h3>${name}</h3><div>${stat.correct}/${stat.total} correct</div><div class="${cls}">${pct}% · ${label}</div></div>`;
+  }).join('');
+
+  const weakList = summary.weakObjectives.length
+    ? `<ul>${summary.weakObjectives.map(w => `<li><strong>${w.objective}</strong> — ${w.correct}/${w.total} (${w.percent}%)</li>`).join('')}</ul>`
+    : `<p class="good">No weak objectives flagged under the 70% threshold.</p>`;
+
+  const studyPlan = makeStudyPlan(summary);
+  const reportJson = JSON.stringify(summary, null, 2);
+
+  resultsEl.innerHTML = `
+    <h2>Results ${autoSubmitted ? '(Auto-submitted)' : ''}</h2>
+    <div class="results-grid">
+      <div class="scorebox">
+        <h3>Overall Score</h3>
+        <div style="font-size:36px; font-weight:700;">${summary.scorePercent}%</div>
+        <div>${summary.correct} / ${summary.totalQuestions} correct</div>
+      </div>
+      <div class="scorebox">
+        <h3>Performance Band</h3>
+        <div class="${summary.scorePercent >= 80 ? 'good' : summary.scorePercent >= 70 ? 'warn' : 'bad'}">
+          ${summary.scorePercent >= 80 ? 'Exam-ready trend' : summary.scorePercent >= 70 ? 'Close — tighten weak areas' : 'Foundation needs reinforcement'}
+        </div>
+      </div>
+      <div class="scorebox">
+        <h3>What to send back to ChatGPT</h3>
+        <div class="subtle">Copy the report below and paste it back here. I can turn it into a custom study plan and targeted quiz.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px;">Domain Breakdown</h3>
+    <div class="results-grid">${domainCards}</div>
+
+    <h3 style="margin-top:22px;">Weak Objectives</h3>
+    ${weakList}
+
+    <h3 style="margin-top:22px;">Suggested Next Study Focus</h3>
+    <div class="scorebox">${studyPlan}</div>
+
+    <h3 style="margin-top:22px;">Copyable Report</h3>
+    <textarea id="reportBox">${reportJson.replace(/</g,'&lt;')}</textarea>
+    <div class="toolbar">
+      <button id="copyReportBtn">Copy Report</button>
+      <button id="downloadReportBtn" class="secondary">Download Report JSON</button>
+    </div>
+    <p class="subtle small">Tip: paste this report back into ChatGPT and ask for a weakness-based drill set, explanations, flashcards, or a 20-question remediation quiz.</p>
+  `;
+
+  document.getElementById('copyReportBtn').addEventListener('click', async () => {
+    const txt = document.getElementById('reportBox').value;
+    try {
+      await navigator.clipboard.writeText(txt);
+      alert('Report copied to clipboard.');
+    } catch {
+      document.getElementById('reportBox').select();
+      document.execCommand('copy');
+      alert('Report copied.');
+    }
+  });
+
+  document.getElementById('downloadReportBtn').addEventListener('click', () => {
+    const blob = new Blob([reportJson], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'az900-practice-report.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  resultsEl.scrollIntoView({ behavior: 'smooth' });
+}
+
+function makeStudyPlan(summary) {
+  const weakDomains = Object.entries(summary.domains)
+    .map(([name, stat]) => ({ name, pct: (stat.correct / stat.total) * 100 }))
+    .sort((a,b) => a.pct - b.pct);
+
+  const topDomain = weakDomains[0];
+  const topObjectives = summary.weakObjectives.slice(0, 5).map(x => x.objective);
+
+  let html = `<p><strong>Primary focus:</strong> ${topDomain.name}.</p>`;
+  if (topObjectives.length) {
+    html += `<p><strong>First review these topics:</strong> ${topObjectives.join(', ')}.</p>`;
+  }
+  html += `<p><strong>Recommended routine:</strong> review notes for 20–30 minutes, do 10 targeted questions on the weakest objective, then retest the full weak domain.</p>`;
+  html += `<p><strong>Send this back:</strong> paste the JSON report into ChatGPT with a prompt like: <em>"Build me a study plan and a new 20-question quiz based on my weak areas."</em></p>`;
+  return html;
+}
+
+finishBtn.addEventListener('click', () => gradeExam(false));
+renderExam();
+</script>
+</body>
+</html>
